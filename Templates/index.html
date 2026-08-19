@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Meu projeto - Gabriel</title>
+</head>
+
+<body> 
+    <h1>GERENCIADOR DE TAREFAS</h1>
+    <h2>Formulario Adicionar</h2>
+    <form action="/tarefas" method="post">
+        <input type="text" name="titulo">
+        <input type="text" name="descricao">
+        <input type="date" name="data_entrega">
+        <button type="submit">Enviar</button>
+    </form>
+    
+
+    <h2>Lista de tarefas</h2>
+    {% for tarefa in tarefas_banco %}
+        <P>
+        {{tarefa[0]}} - {{tarefa[1]}} - {{tarefa[2]}} - {{tarefa[3]}}
+        <form action="/deletar" method="post">
+            <input type="hidden" name="id" value={{tarefa[0]}}>
+            <button type="submit">Excluir</button>
+        </form>
+        <a href="/editar/{{ tarefa[0] }}">Editar</a>
+        </P>
+    {% endfor %}
+
+    </body>
+</html>
